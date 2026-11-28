@@ -62,7 +62,7 @@ Multi-pane navigation, syntax-highlighted text buffers, offscreen raster/PDF pre
 
 ### `file_manager`
 
-Three-column Miller file manager with syntax-highlighted source and Markdown previews, asynchronous [`Image`](qml-types/image.md) / SVG / multi-page PDF rendering (`Auto`, `HalfBlock`, `Braille`, `ASCII`), live filtering, and an integrated [`PtyView`](guides/pty-view.md) shell drawer.
+Three-column Miller file manager with syntax-highlighted source and Markdown previews, asynchronous [`Image`](qml-types/image.md) / SVG / multi-page PDF rendering (`Auto`, `HalfBlock`, `Braille`, `ASCII`), live filtering, and an integrated [`PtyView`](https://github.com/qmltui/ptyview) shell drawer.
 
 - **Source**: [`apps/file_manager`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/file_manager)
 

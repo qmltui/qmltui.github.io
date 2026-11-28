@@ -108,7 +108,7 @@ const ITEMS: ShowcaseApp[] = [
     summary:
       'Three-column Miller file browser with syntax-highlighted source and Markdown previews, asynchronous Image / SVG / PDF rendering, and an embedded Unix shell.',
     primitives: [
-      { name: 'PtyView', link: '/guides/pty-view.html' },
+      { name: 'PtyView', link: 'https://github.com/qmltui/ptyview' },
       { name: 'Image', link: '/qml-types/image.html' },
       { name: 'ListView', link: '/qml-types/listview.html' },
       { name: 'FocusScope', link: '/qml-types/focusscope.html' }
@@ -494,7 +494,9 @@ onBeforeUnmount(() => {
             <a
               v-for="chip in currentApp.primitives"
               :key="chip.name"
-              :href="withBase(chip.link)"
+              :href="chip.link.startsWith('http') ? chip.link : withBase(chip.link)"
+              :target="chip.link.startsWith('http') ? '_blank' : undefined"
+              :rel="chip.link.startsWith('http') ? 'noopener' : undefined"
               class="primitive-chip"
             >
               {{ chip.name }}
