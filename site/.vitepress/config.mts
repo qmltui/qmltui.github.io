@@ -74,8 +74,9 @@ function loadSidebar(): DefaultTheme.SidebarItem[] {
       items: [
         { text: 'Overview', link: '/' },
         { text: 'Getting Started Tutorial', link: '/getting-started' },
-        { text: 'Application Showcase', link: '/showcase' },
-        { text: 'Examples & Recipes', link: '/examples' }
+        { text: 'Examples & Recipes', link: '/examples' },
+        { text: 'Official Add-ons', link: '/addons' },
+        { text: 'Application Showcase', link: '/showcase' }
       ]
     }
   ]
@@ -271,10 +272,16 @@ export default defineConfig({
     nav: [
       { text: 'Getting Started', link: '/getting-started' },
       { text: 'Guides', link: '/guides/' },
-      { text: 'Showcase', link: '/showcase' },
       { text: 'QML Types', link: '/qml-types/' },
       { text: 'C++ Reference', link: '/cpp-classes/' },
-      { text: 'Examples', link: '/examples' },
+      {
+        text: 'Ecosystem',
+        items: [
+          { text: 'Official Add-ons', link: '/addons' },
+          { text: 'Application Showcase', link: '/showcase' },
+          { text: 'Examples & Recipes', link: '/examples' }
+        ]
+      },
       { text: 'Gallery', link: '/playground?mode=gallery', target: '_blank' },
       { text: 'Playground', link: '/playground', target: '_blank' },
       {

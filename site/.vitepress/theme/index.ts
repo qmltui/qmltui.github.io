@@ -84,9 +84,8 @@ function attachTryInPlaygroundButtons(): void {
     const trimmed = rawCode.trim()
     if (!trimmed) return
 
-    // Skip snippets requiring Unix PTY or custom C++ QML modules absent from the browser bundle.
-    if (/\bimport\s+QmlTui\.PtyView\b/.test(rawCode)) return
-    if (/^\s*import\s+(?!QtQml(?:\.Models)?\b|QmlTui(?:\.(?:Controls|Image))?\b)[A-Z]\w*/m.test(rawCode)) {
+    // Skip snippets requiring external add-ons or custom C++ QML modules absent from the browser bundle.
+    if (/^\s*import\s+(?!QtQml(?:\.Models)?(?:\s|$)|QmlTui(?:\.(?:Controls|Image))?(?:\s|$))[A-Z]\w*/m.test(rawCode)) {
       return
     }
 

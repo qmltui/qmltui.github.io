@@ -364,6 +364,55 @@ function upgradeHomeReadme(rawReadmePath, homeFrontmatter, meta) {
   fs.writeFileSync(rawReadmePath, `${homeFrontmatter}\n\n${readmeBody.trimStart()}`, 'utf8')
 }
 
+function enhanceAddonsPage(addonsPath, stagedDocsDir) {
+  if (!fs.existsSync(addonsPath)) return
+  let content = fs.readFileSync(addonsPath, 'utf8')
+
+  const previews = [
+    {
+      heading: '## QmlTui TVision',
+      gif: 'turbo_hex.gif',
+      alt: 'turbo_hex showcase using QmlTui.TVision',
+      showcaseAnchor: 'turbo-hex',
+      showcaseLabel: 'turbo_hex'
+    },
+    {
+      heading: '## QmlTui Markdown',
+      gif: 'markdown_viewer.gif',
+      alt: 'markdown_viewer showcase using QmlTui.Markdown',
+      showcaseAnchor: 'markdown-viewer',
+      showcaseLabel: 'markdown_viewer'
+    },
+    {
+      heading: '## QmlTui Charts',
+      gif: 'plotting_dashboard.gif',
+      alt: 'plotting_dashboard showcase using QmlTui.Charts',
+      showcaseAnchor: 'plotting-dashboard',
+      showcaseLabel: 'plotting_dashboard'
+    },
+    {
+      heading: '## QmlTui PtyView',
+      gif: 'file_manager.gif',
+      alt: 'file_manager showcase using QmlTui.PtyView',
+      showcaseAnchor: 'file-manager',
+      showcaseLabel: 'file_manager'
+    }
+  ]
+
+  for (const item of previews) {
+    const gifPath = path.join(stagedDocsDir, 'assets', 'showcase', item.gif)
+    if (!fs.existsSync(gifPath)) continue
+    content = replaceExpected(
+      content,
+      `${item.heading}\n`,
+      `${item.heading}\n\n![${item.alt}](assets/showcase/${item.gif})\n\n*Live preview from [\`${item.showcaseLabel}\`](showcase.md#${item.showcaseAnchor}) on the [Application Showcase](showcase.md) page.*\n`,
+      `addons.md ${item.heading} preview`
+    )
+  }
+
+  fs.writeFileSync(addonsPath, content, 'utf8')
+}
+
 function stageDocs() {
   const qmltuiDir = resolveQmlTuiRepo()
   const appsDir = resolveQmlTuiAppsRepo()
@@ -396,9 +445,11 @@ function stageDocs() {
     }
   }
 
-  // 3. Construct README.md / index.md with VitePress home hero frontmatter
+  // 3. Construct README.md / index.md with VitePress home hero frontmatter,
+  //    and enrich addons.md with staged showcase GIF previews when available.
   const homeFrontmatter = fs.readFileSync(path.join(siteDir, 'home-frontmatter.md'), 'utf8').trim()
   upgradeHomeReadme(path.join(stagedDocsDir, 'README.md'), homeFrontmatter, meta)
+  enhanceAddonsPage(path.join(stagedDocsDir, 'addons.md'), stagedDocsDir)
 
   // 4. Copy site/playground.md, site/showcase.md, site/.vitepress/, and qmltui/docs/nav.json
   fs.copyFileSync(path.join(siteDir, 'playground.md'), path.join(stagedDocsDir, 'playground.md'))

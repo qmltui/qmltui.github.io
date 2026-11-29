@@ -18,9 +18,9 @@ Applications that run directly inside your normal shell buffer (`Terminal.Inline
 
 ### `agent_stream`
 
-Interactive coding-agent session combining [`Terminal.Inline`](guides/inline-mode.md), [`Scrollback`](qml-types/scrollback.md), slash-command autocomplete, model selector, side-by-side diff inspector, permission prompts, and streaming tool cards.
+Interactive coding-agent session combining [`Terminal.Inline`](guides/inline-mode.md), [`Scrollback`](qml-types/scrollback.md), [`QmlTui.Markdown`](addons.md#qmltui-markdown) `MdBlock` streaming responses, slash-command autocomplete, model selector, side-by-side diff inspector, permission prompts, and streaming tool cards.
 
-- **Source**: [`apps/agent_stream`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/agent_stream)
+- **Source**: [`apps/agent_stream`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/agent_stream) · **Add-on**: [`QmlTui.Markdown`](addons.md#qmltui-markdown)
 
 ![agent_stream showcase](assets/showcase/agent_stream.gif)
 
@@ -62,25 +62,25 @@ Multi-pane navigation, syntax-highlighted text buffers, offscreen raster/PDF pre
 
 ### `file_manager`
 
-Three-column Miller file manager with syntax-highlighted source and Markdown previews, asynchronous [`Image`](qml-types/image.md) / SVG / multi-page PDF rendering (`Auto`, `HalfBlock`, `Braille`, `ASCII`), live filtering, and an integrated [`PtyView`](https://github.com/qmltui/ptyview) shell drawer.
+Three-column Miller file manager with [`QmlTui.Markdown`](addons.md#qmltui-markdown) syntax-highlighted source and Markdown previews, asynchronous [`Image`](qml-types/image.md) / SVG / multi-page PDF rendering (`Auto`, `HalfBlock`, `Braille`, `ASCII`), live filtering, and an integrated [`QmlTui.PtyView`](addons.md#qmltui-ptyview) shell drawer.
 
-- **Source**: [`apps/file_manager`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/file_manager)
+- **Source**: [`apps/file_manager`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/file_manager) · **Add-ons**: [`QmlTui.Markdown`](addons.md#qmltui-markdown), [`QmlTui.PtyView`](addons.md#qmltui-ptyview)
 
 ![file_manager showcase](assets/showcase/file_manager.gif)
 
 ### `markdown_viewer`
 
-Terminal Markdown document reader powered by `md4qt` AST parsing with syntax-highlighted code blocks, Unicode box tables, heading tree navigation, search highlighting, live style editor, and color themes.
+Terminal Markdown document reader built on [`QmlTui.Markdown`](addons.md#qmltui-markdown) (`md4qt` AST parsing) with syntax-highlighted code blocks, Unicode box tables, heading tree navigation, search highlighting, live style editor, and color themes.
 
-- **Source**: [`apps/markdown_viewer`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/markdown_viewer)
+- **Source**: [`apps/markdown_viewer`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/markdown_viewer) · **Add-on**: [`QmlTui.Markdown`](addons.md#qmltui-markdown)
 
 ![markdown_viewer showcase](assets/showcase/markdown_viewer.gif)
 
 ### `turbo_hex`
 
-IDA `idat`- and Borland Turbo Debugger-inspired multi-window **Hex & Binary Inspector** built on the [`QmlTui.TVision`](https://github.com/qmltui/tvision) MDI add-on module. Synchronizes tileable `BoundedSelfPaint` Hex + ASCII windows with a live Little/Big-Endian Data Inspector, ELF/PNG/ZIP/WASM header & string span highlighting, hex/text search, in-place byte patching, and switchable BIOS palettes.
+IDA `idat`- and Borland Turbo Debugger-inspired multi-window **Hex & Binary Inspector** built on the [`QmlTui.TVision`](addons.md#qmltui-tvision) MDI add-on module. Synchronizes tileable `BoundedSelfPaint` Hex + ASCII windows with a live Little/Big-Endian Data Inspector, ELF/PNG/ZIP/WASM header & string span highlighting, hex/text search, in-place byte patching, and switchable BIOS palettes.
 
-- **Source**: [`apps/turbo_hex`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/turbo_hex) · **Add-on**: [`qmltui/tvision`](https://github.com/qmltui/tvision)
+- **Source**: [`apps/turbo_hex`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/turbo_hex) · **Add-on**: [`QmlTui.TVision`](addons.md#qmltui-tvision)
 
 ![turbo_hex showcase](assets/showcase/turbo_hex.gif)
 
@@ -100,17 +100,17 @@ Retained-mode terminal audio player and real-time 24-band FFT spectrum / `Canvas
 
 ### `plotting_dashboard`
 
-Real-time vector plotting dashboard with high-resolution `Canvas.Braille` oscilloscope waveforms (sine, square, triangle, sawtooth), frequency and noise modulation, and XY Lissajous phase orbits.
+Real-time vector plotting dashboard built with [`QmlTui.Charts`](addons.md#qmltui-charts), featuring high-resolution Braille oscilloscope waveforms (sine, square, triangle, sawtooth), frequency and noise modulation, and XY Lissajous phase orbits.
 
-- **Source**: [`apps/plotting_dashboard`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/plotting_dashboard)
+- **Source**: [`apps/plotting_dashboard`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/plotting_dashboard) · **Add-on**: [`QmlTui.Charts`](addons.md#qmltui-charts)
 
 ![plotting_dashboard showcase](assets/showcase/plotting_dashboard.gif)
 
 ### `industrial_plc_hmi`
 
-ISA-101 industrial PLC controller and SCADA HMI operator console featuring rounded [`Panel`](qml-types/panel.md) telemetry gauges, multi-trace `Canvas.Braille` trend scope, animated P&ID reactor mimic, dimmed [`Popup`](qml-types/popup.md) safety interlocks, [`TableView`](qml-types/tableview.md) audit log, modular I/O rack diagnostics, and 3 switchable SCADA skins (`ISA-SLATE`, `AMBER CRT`, `PHOSPHOR`).
+ISA-101 industrial PLC controller and SCADA HMI operator console featuring [`QmlTui.Charts`](addons.md#qmltui-charts) telemetry gauges and multi-trace Braille trend scope, rounded [`Panel`](qml-types/panel.md) blocks, animated P&ID reactor mimic, dimmed [`Popup`](qml-types/popup.md) safety interlocks, [`TableView`](qml-types/tableview.md) audit log, modular I/O rack diagnostics, and 3 switchable SCADA skins (`ISA-SLATE`, `AMBER CRT`, `PHOSPHOR`).
 
-- **Source**: [`apps/industrial_plc_hmi`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/industrial_plc_hmi)
+- **Source**: [`apps/industrial_plc_hmi`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/industrial_plc_hmi) · **Add-on**: [`QmlTui.Charts`](addons.md#qmltui-charts)
 
 ![industrial_plc_hmi showcase](assets/showcase/industrial_plc_hmi.gif)
 
