@@ -989,14 +989,28 @@ if (exampleSelect) {
 }
 $('share').onclick = async () => {
   commitEditor();
-  const hashValue = 'code=' + await encodeShare(JSON.stringify({
-    mode,
-    playgroundKey,
-    playgroundSource: playgroundSources[playgroundKey],
-    launcher,
-    sources,
-    focusFile,
-  }));
+  const payload = { mode };
+  if (mode === 'playground') {
+    payload.playgroundKey = playgroundKey;
+    payload.playgroundSource = playgroundSources[playgroundKey];
+  } else {
+    if (mode === 'example' && focusFile) {
+      payload.focusFile = focusFile;
+    }
+    if (launcher !== initialLauncher) {
+      payload.launcher = launcher;
+    }
+    const modifiedSources = {};
+    for (const [name, code] of Object.entries(sources)) {
+      if (code !== initialSources[name]) {
+        modifiedSources[name] = code;
+      }
+    }
+    if (Object.keys(modifiedSources).length > 0) {
+      payload.sources = modifiedSources;
+    }
+  }
+  const hashValue = 'code=' + await encodeShare(JSON.stringify(payload));
   location.hash = hashValue;
   let shareHref = location.href;
   try {
@@ -1098,7 +1112,7 @@ function getLocationHash() {
       const shared = JSON.parse(await decodeShare(m[1]));
       launcher = shared.launcher ?? launcher;
       Object.assign(sources, shared.sources ?? {});
-      if (shared.playgroundSource) {
+      if (typeof shared.playgroundSource === 'string') {
         const k = shared.playgroundKey || '__playground__';
         playgroundSources[k] = shared.playgroundSource;
       }
