@@ -356,7 +356,7 @@ function upgradeHomeReadme(rawReadmePath, homeFrontmatter, meta) {
 
   readmeBody = replaceExpected(
     readmeBody,
-    /(\d+ complete) showcase applications \([^)\n]+\) in \[qmltui\/apps\]\(https:\/\/github\.com\/qmltui\/apps\)\./,
+    /(\d+(?: complete)?) showcase applications(?: \([^)\n]+\))? in \[qmltui\/apps\]\(https:\/\/github\.com\/qmltui\/apps\)\./,
     '$1 applications on the [Application Showcase](showcase.md) page (source in [qmltui/apps](https://github.com/qmltui/apps)).',
     'README.md showcase link'
   )
@@ -490,6 +490,20 @@ function stageDocs() {
       path.join(stagedDocsDir, 'public', 'assets', 'branding')
     ]) {
       fs.cpSync(brandingSrc, dst, {
+        recursive: true,
+        filter: (src) =>
+          fs.statSync(src).isDirectory() || src.endsWith('.svg') || src.endsWith('.png')
+      })
+    }
+  }
+
+  const benchmarksSrc = path.join(srcDocsDir, 'assets', 'benchmarks')
+  if (fs.existsSync(benchmarksSrc)) {
+    for (const dst of [
+      path.join(stagedDocsDir, 'assets', 'benchmarks'),
+      path.join(stagedDocsDir, 'public', 'assets', 'benchmarks')
+    ]) {
+      fs.cpSync(benchmarksSrc, dst, {
         recursive: true,
         filter: (src) =>
           fs.statSync(src).isDirectory() || src.endsWith('.svg') || src.endsWith('.png')
