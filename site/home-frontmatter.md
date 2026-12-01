@@ -22,15 +22,8 @@ hero:
     - theme: brand
       text: Get Started
       link: ./getting-started
-    - theme: brand
-      text: Try Playground
-      link: ./playground
-      target: _blank
     - theme: alt
-      text: Showcase (13 Apps)
-      link: ./showcase
-    - theme: alt
-      text: Component Gallery
+      text: Live Demo
       link: ./playground?mode=gallery
       target: _blank
 
