@@ -11,9 +11,9 @@ title: QmlTui
 titleTemplate: Retained-Mode Terminal UI Framework for Qt 6
 
 hero:
-  name: QmlTui
-  text: Retained-Mode QML for the Terminal
-  tagline: Build reactive terminal UIs with QML bindings and C++ models on QCoreApplication, without QtQuick, QtGui, or a display server.
+  name: 'QmlTui<span class="visually-hidden"> </span>'
+  text: Declarative Terminal UIs on Headless Qt
+  tagline: A retained-mode QML scene graph with layouts, animations, and C++/Python models — powered only by Qt6::Core and Qt6::Qml, with no GUI stack or display server.
   image:
     light: /assets/branding/qmltui_mark_light.svg
     dark: /assets/branding/qmltui_mark.svg
@@ -23,7 +23,7 @@ hero:
       text: Get Started
       link: ./getting-started
     - theme: alt
-      text: Live Demo
+      text: Try in Browser
       link: ./playground?mode=gallery
       target: _blank
 

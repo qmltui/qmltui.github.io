@@ -228,13 +228,13 @@ export default defineConfig({
     ],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'QmlTui' }],
-    ['meta', { property: 'og:title', content: 'QmlTui — Retained-Mode QML for the Terminal' }],
+    ['meta', { property: 'og:title', content: 'QmlTui — Declarative Terminal UIs on Headless Qt' }],
     [
       'meta',
       {
         property: 'og:description',
         content:
-          'Build reactive terminal UIs with QML bindings and C++ models on QCoreApplication, without QtQuick, QtGui, or a display server.'
+          'A retained-mode QML scene graph with layouts, animations, and C++/Python models — powered only by Qt6::Core and Qt6::Qml, with no GUI stack or display server.'
       }
     ],
     [

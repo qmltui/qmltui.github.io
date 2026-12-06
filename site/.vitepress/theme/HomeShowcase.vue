@@ -58,22 +58,22 @@ const ITEMS: ShowcaseApp[] = [
     ]
   },
   {
-    id: 'audio_player',
-    slug: 'audio-player',
+    id: 'qtape',
+    slug: 'qtape',
     label: 'Audio Deck',
     mode: 'AltScreen',
     modeIcon: '◆',
     modeKind: 'alt',
-    gif: '/assets/showcase/audio_player.gif',
+    gif: '/assets/showcase/qtape.gif',
     width: 1171,
     height: 829,
     summary:
-      'Studio audio deck with real-time 60 Hz 24-band FFT spectrum and stereo radial Braille oscilloscope, playlist editor, and switchable ANSI skins.',
+      'Winamp-inspired audio deck and studio monitor with 24-band FFT spectrum, EBU R128 LUFS meters, Braille scopes and XY goniometer, 10-band EQ, album art, and tmux Shade Mode.',
     primitives: [
       { name: 'Canvas.Braille', link: '/qml-types/canvas.html' },
-      { name: 'Slider', link: '/qml-types/slider.html' },
-      { name: 'State', link: '/qml-types/state.html' },
-      { name: 'ColorAnimation', link: '/qml-types/coloranimation.html' }
+      { name: 'Image', link: '/qml-types/image.html' },
+      { name: 'ListView', link: '/qml-types/listview.html' },
+      { name: 'Popup', link: '/qml-types/popup.html' }
     ]
   },
   {

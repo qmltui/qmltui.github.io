@@ -90,13 +90,13 @@ IDA `idat`- and Borland Turbo Debugger-inspired multi-window **Hex & Binary Insp
 
 Real-time 60 Hz signal visualization, vector oscilloscopes, and operator consoles built on [`Canvas`](qml-types/canvas.md) and declarative [`State`](qml-types/state.md) alarms.
 
-### `audio_player`
+### `qtape`
 
-Retained-mode terminal audio player and real-time 24-band FFT spectrum / `Canvas.Braille` stereo oscilloscope visualizer with docked studio decks, playlist editor, ANSI skins, and a procedural synthwave album.
+Winamp-inspired terminal audio player and real-time studio metering workbench with a 24-band FFT spectrum analyzer, EBU R128 LUFS and phase correlation meters, 7-mode [`Canvas.Braille`](qml-types/canvas.md) stereo/phosphor/radial/XY goniometer oscilloscopes, spectrogram waterfall, synced `.lrc` lyrics, [`Image`](qml-types/image.md) album art, 10-band PCM equalizer, 3-row Shade Mode for `tmux`, and an audible procedural synth album.
 
-- **Source**: [`apps/audio_player`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/audio_player)
+- **Source**: [`apps/qtape`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/qtape)
 
-![audio_player showcase](assets/showcase/audio_player.gif)
+![qtape showcase](assets/showcase/qtape.gif)
 
 ### `plotting_dashboard`
 
