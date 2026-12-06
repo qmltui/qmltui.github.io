@@ -44,8 +44,6 @@ set(QMLTUI_BUILD_BENCHMARKS OFF CACHE BOOL "" FORCE)
 set(QMLTUI_ENABLE_RUNNER OFF CACHE BOOL "" FORCE)
 set(QMLTUI_ENABLE_PTYVIEW OFF CACHE BOOL "" FORCE)
 option(QMLTUI_ENABLE_PRIVATE_QT "Private Qt features: Behavior and advanced states (needs Qt QmlPrivate)" ON)
-option(QMLTUI_WASM_PLAYGROUND_IMAGE "Link QmlTui.Image into the playground binary" ON)
-option(QMLTUI_ENABLE_IMAGE "Build the optional QmlTui Image module (requires Qt Gui and Network)" ${QMLTUI_WASM_PLAYGROUND_IMAGE})
 
 set(QMLTUI_WASM_WWW_DIR "${CMAKE_BINARY_DIR}/www" CACHE PATH
     "Directory that holds the .js/.wasm artifacts and the playground page")
@@ -72,9 +70,6 @@ configure_file("${QMLTUI_SOURCE_DIR}/examples/gallery/Main.qml" "${QMLTUI_WASM_W
 file(GLOB gallery_examples CONFIGURE_DEPENDS "${QMLTUI_SOURCE_DIR}/examples/gallery/examples/*.qml")
 if(NOT QMLTUI_ENABLE_PRIVATE_QT)
     list(FILTER gallery_examples EXCLUDE REGEX "/Behavior\\.qml$")
-endif()
-if(NOT QMLTUI_WASM_PLAYGROUND_IMAGE OR NOT QMLTUI_ENABLE_IMAGE)
-    list(FILTER gallery_examples EXCLUDE REGEX "/(Image|AnimatedSprite)\\.qml$")
 endif()
 if(NOT QMLTUI_ENABLE_PTYVIEW)
     list(FILTER gallery_examples EXCLUDE REGEX "/PtyView\\.qml$")

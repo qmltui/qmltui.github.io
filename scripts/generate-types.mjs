@@ -25,8 +25,7 @@ function resolveQmlTuiDir() {
 
 const REQUIRED_QMLTYPES = [
   ['QmlTui', 'QmlTuiCore.qmltypes'],
-  ['QmlTui', 'Controls', 'QmlTuiControls.qmltypes'],
-  ['QmlTui', 'Image', 'QmlTuiImage.qmltypes']
+  ['QmlTui', 'Controls', 'QmlTuiControls.qmltypes']
 ]
 
 function hasRequiredQmlTypes(qmlRoot) {
@@ -40,7 +39,7 @@ function resolveQmlTypesRoot(qmltuiDir) {
       return explicit
     }
     throw new Error(
-      `QMLTUI_BUILD_DIR is missing QmlTuiCore/QmlTuiControls/QmlTuiImage .qmltypes under: ${explicit} (ensure -DQMLTUI_ENABLE_IMAGE=ON)`
+      `QMLTUI_BUILD_DIR is missing QmlTuiCore/QmlTuiControls .qmltypes under: ${explicit}`
     )
   }
 
@@ -61,7 +60,7 @@ function resolveQmlTypesRoot(qmltuiDir) {
     return existing[0]
   }
   throw new Error(
-    'Could not find QmlTuiCore/QmlTuiControls/QmlTuiImage .qmltypes in build-wasm/qml or ../qmltui/build/qml. Build build-wasm (or QmlTui with -DQMLTUI_ENABLE_IMAGE=ON) first.'
+    'Could not find QmlTuiCore/QmlTuiControls .qmltypes in build-wasm/qml or ../qmltui/build/qml. Build build-wasm or QmlTui first.'
   )
 }
 
@@ -558,11 +557,7 @@ function generate() {
   const ctrlCppComps = parseQmlTypesFile(
     path.join(qmlTypesRoot, 'QmlTui', 'Controls', 'QmlTuiControls.qmltypes')
   )
-  const imageComps = parseQmlTypesFile(
-    path.join(qmlTypesRoot, 'QmlTui', 'Image', 'QmlTuiImage.qmltypes')
-  )
-
-  const allCpp = { ...coreComps, ...ctrlCppComps, ...imageComps }
+  const allCpp = { ...coreComps, ...ctrlCppComps }
   const cppToQml = {}
   for (const c of Object.values(allCpp)) {
     if (c.exp) {
@@ -574,7 +569,6 @@ function generate() {
   const modules = {
     QmlTui: [],
     'QmlTui.Controls': [],
-    'QmlTui.Image': [],
     QtQml: ['QtObject', 'Component', 'Timer', 'Connections', 'Binding'],
     'QtQml.Models': ['ListModel', 'ListElement']
   }

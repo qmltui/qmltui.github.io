@@ -85,7 +85,7 @@ function attachTryInPlaygroundButtons(): void {
     if (!trimmed) return
 
     // Skip snippets requiring external add-ons or custom C++ QML modules absent from the browser bundle.
-    if (/^\s*import\s+(?!QtQml(?:\.Models)?(?:\s|$)|QmlTui(?:\.(?:Controls|Image))?(?:\s|$))[A-Z]\w*/m.test(rawCode)) {
+    if (/^\s*import\s+(?!QtQml(?:\.Models)?(?:\s|$)|QmlTui(?:\.Controls)?(?:\s|$))[A-Z]\w*/m.test(rawCode)) {
       return
     }
 

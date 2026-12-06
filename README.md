@@ -5,7 +5,7 @@ Documentation portal (VitePress), Application Showcase gallery, and interactive 
 ## Repository Responsibilities
 
 - **[`qmltui/qmltui`](https://github.com/qmltui/qmltui)**: Core C++/QML library, `WasmTerminalBackend`, `cmake/QmlTuiWasm.cmake` (`qmltui_wasm_app()`), component gallery (`examples/gallery/`), copyable recipes (`examples/recipes/`), pure GitHub-Flavored Markdown docs (`docs/**/*.md`), and the sidebar manifest (`docs/nav.json`).
-- **[`qmltui/apps`](https://github.com/qmltui/apps)**: Thirteen full-scale showcase applications (`qtop`, `agent_stream`, `file_manager`, `package_manager`, `turbo_hex`, `audio_player`, `industrial_plc_hmi`, `container_fleet`, `markdown_viewer`, `plotting_dashboard`, `screensaver`, `snake_game`, `twozero48`) and their recorded `.gif`/`.cast` previews (`docs/assets/casts/`).
+- **[`qmltui/apps`](https://github.com/qmltui/apps)**: Thirteen full-scale showcase applications (`qtop`, `agent_stream`, `file_manager`, `package_manager`, `turbo_hex`, `qtape`, `industrial_plc_hmi`, `container_fleet`, `markdown_viewer`, `plotting_dashboard`, `screensaver`, `snake_game`, `twozero48`) and their recorded `.gif`/`.cast` previews (`docs/assets/casts/`).
 - **[`qmltui/qmltui.github.io`](https://github.com/qmltui/qmltui.github.io)** *(this repo)*: VitePress theme and site configuration (`site/`), doc/showcase sync and QML autocomplete index generators (`scripts/sync-docs.mjs`, `scripts/generate-types.mjs`), and the live browser QML Playground (`wasm/`).
 
 ## Synchronization & Playground Architecture
@@ -13,7 +13,7 @@ Documentation portal (VitePress), Application Showcase gallery, and interactive 
 - **Zero-config sibling resolution locally**: When checked out alongside `../qmltui` (or `../qml-tui`) and `../apps` (or `../qmltui-apps`), or configured via `QMLTUI_REPO_DIR` / `QMLTUI_APPS_DIR` (and `-DQMLTUI_SOURCE_DIR` for CMake), `scripts/sync-docs.mjs`, `scripts/generate-types.mjs`, and `wasm/CMakeLists.txt` read directly from your local working trees. In CI or standalone clones, `scripts/sync-docs.mjs` shallow-clones `qmltui/qmltui` and `qmltui/apps` into `.cache/` (reused until `.cache/` is deleted).
 - **Single-source sidebar (`docs/nav.json`) & deep-link injection**: `scripts/sync-docs.mjs` stages the gitignored `./docs/` workspace by copying `qmltui/docs/nav.json` into `docs/.vitepress/nav.json`, rendering the `site/showcase.md` template into `docs/showcase.md` alongside the 13 GIFs from `qmltui/apps`, inlining `<<<` file snippets, rewriting repo-relative links (`../examples/...`, `contributing/...`) to `https://github.com/qmltui/qmltui/{blob,tree}/<commit>/...`, and injecting `[WebAssembly Playground]` links on gallery examples while keeping raw Markdown in `qmltui/qmltui` free of VitePress-only markup.
 - **Playground (`wasm/`)**:
-  - `wasm/playground/` builds `qmltui_playground.wasm` linking `QmlTui::Core`, `QmlTui::Controls`, and (by default) `QmlTui::Image`, exposing `qmltuiLoadQml`, `qmltuiCheckQml`, `qmltuiWriteFile`, and `qmltuiSetContextProperty` over Emscripten embind.
+  - `wasm/playground/` builds `qmltui_playground.wasm` linking `QmlTui::Core` and `QmlTui::Controls` (with zero `Qt6::Gui` bloat), exposing `qmltuiLoadQml`, `qmltuiCheckQml`, `qmltuiWriteFile`, and `qmltuiSetContextProperty` over Emscripten embind.
   - `wasm/www/` hosts a split-pane CodeMirror 6 editor (`qmltui-playground.js`, borderless QML autocomplete via `qmltui-completion.js` + `types.json`, regenerated from `.qmltypes` via `npm run types`) on the left and an `xterm.js` terminal (`@xterm/addon-unicode-graphemes` `15-graphemes` + OSC 4/10/11 palette sync + OSC 52 clipboard bridge) on the right:
     - **Try It Yourself**: Full root `Terminal {}` applications in `Terminal.AltScreen` (default, or `?code=<base64url>`) and `Terminal.Inline` (`?mode=inline`), plus compressed `#code=<deflate-base64url>` share links.
     - **Gallery Grid**: Interactive component browser (`?mode=gallery`) and per-component live editor (`?example=<Name>.qml`).
@@ -56,7 +56,7 @@ cmake --build build-wasm --target serve
 
 *(Pass `-DQT_HOST_PATH=/path/to/host/qt` only if the matching desktop host Qt kit was not installed alongside `wasm_singlethread`—for example, `-DQT_HOST_PATH=/usr` when using a distro-packaged Wasm kit of the exact same Qt version.)*
 
-When QmlTui's QML API changes, regenerate `wasm/www/types.json` after building `build-wasm` (or a desktop `qmltui` build configured with `-DQMLTUI_ENABLE_IMAGE=ON`):
+When QmlTui's QML API changes, regenerate `wasm/www/types.json` after building `build-wasm` (or a desktop `qmltui` build):
 
 ```bash
 npm run types
@@ -100,6 +100,5 @@ npm run docs:build
 | :--- | :--- | :--- |
 | `QMLTUI_SOURCE_DIR` | Auto-detected | Path to the `qmltui/qmltui` source directory. |
 | `QMLTUI_WASM_WWW_DIR` | `${CMAKE_BINARY_DIR}/www` | Output directory for `.js`/`.wasm` binaries and playground web assets. |
-| `QMLTUI_WASM_PLAYGROUND_IMAGE` | `ON` | Link `QmlTui.Image` (`QtGui` image decoders) into `qmltui_playground.wasm` (`OFF` roughly halves binary size). |
 | `QMLTUI_ENABLE_PRIVATE_QT` | `ON` | Enable `Qt6::QmlPrivate` features (`Behavior` and advanced states). |
 | `QMLTUI_WASM_INITIAL_MEMORY` | `""` (Qt default) | Override initial WebAssembly linear memory (e.g. `96MB`). |

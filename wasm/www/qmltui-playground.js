@@ -4,7 +4,7 @@
 // 1. "Try It Yourself" (mode === 'playground'): Edit a complete QML application
 //    with a root Terminal {} item (both Terminal.AltScreen and Terminal.Inline
 //    with Scrollback.print() work natively in xterm.js).
-// 2. "Gallery Grid" (mode === 'grid' | 'example'): Browse the 44 interactive
+// 2. "Gallery Grid" (mode === 'grid' | 'example'): Browse the 42 interactive
 //    component examples in the terminal grid or select one to edit live.
 import { EditorView, basicSetup } from 'codemirror';
 import { Compartment } from '@codemirror/state';

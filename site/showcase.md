@@ -62,9 +62,9 @@ Multi-pane navigation, syntax-highlighted text buffers, offscreen raster/PDF pre
 
 ### `file_manager`
 
-Three-column Miller file manager with [`QmlTui.Markdown`](addons.md#qmltui-markdown) syntax-highlighted source and Markdown previews, asynchronous [`Image`](qml-types/image.md) / SVG / multi-page PDF rendering (`Auto`, `HalfBlock`, `Braille`, `ASCII`), live filtering, and an integrated [`QmlTui.PtyView`](addons.md#qmltui-ptyview) shell drawer.
+Three-column Miller file manager with [`QmlTui.Markdown`](addons.md#qmltui-markdown) syntax-highlighted source and Markdown previews, asynchronous [`QmlTui.Image`](addons.md#qmltui-image) / SVG / multi-page PDF rendering (`Auto`, `HalfBlock`, `Braille`, `ASCII`), live filtering, and an integrated [`QmlTui.PtyView`](addons.md#qmltui-ptyview) shell drawer.
 
-- **Source**: [`apps/file_manager`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/file_manager) · **Add-ons**: [`QmlTui.Markdown`](addons.md#qmltui-markdown), [`QmlTui.PtyView`](addons.md#qmltui-ptyview)
+- **Source**: [`apps/file_manager`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/file_manager) · **Add-ons**: [`QmlTui.Markdown`](addons.md#qmltui-markdown), [`QmlTui.PtyView`](addons.md#qmltui-ptyview), [`QmlTui.Image`](addons.md#qmltui-image)
 
 ![file_manager showcase](assets/showcase/file_manager.gif)
 
@@ -92,9 +92,9 @@ Real-time 60 Hz signal visualization, vector oscilloscopes, and operator console
 
 ### `qtape`
 
-Winamp-inspired terminal audio player and real-time studio metering workbench with a 24-band FFT spectrum analyzer, EBU R128 LUFS and phase correlation meters, 7-mode [`Canvas.Braille`](qml-types/canvas.md) stereo/phosphor/radial/XY goniometer oscilloscopes, spectrogram waterfall, synced `.lrc` lyrics, [`Image`](qml-types/image.md) album art, 10-band PCM equalizer, 3-row Shade Mode for `tmux`, and an audible procedural synth album.
+Winamp-inspired terminal audio player and real-time studio metering workbench with a 24-band FFT spectrum analyzer, EBU R128 LUFS and phase correlation meters, 7-mode [`Canvas.Braille`](qml-types/canvas.md) stereo/phosphor/radial/XY goniometer oscilloscopes, spectrogram waterfall, synced `.lrc` lyrics, [`QmlTui.Image`](addons.md#qmltui-image) album art, 10-band PCM equalizer, 3-row Shade Mode for `tmux`, and an audible procedural synth album.
 
-- **Source**: [`apps/qtape`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/qtape)
+- **Source**: [`apps/qtape`]({{APPS_REPO_URL}}/tree/{{APPS_COMMIT}}/apps/qtape) · **Add-on**: [`QmlTui.Image`](addons.md#qmltui-image)
 
 ![qtape showcase](assets/showcase/qtape.gif)
 

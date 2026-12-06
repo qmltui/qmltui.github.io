@@ -396,6 +396,13 @@ function enhanceAddonsPage(addonsPath, stagedDocsDir) {
       alt: 'file_manager showcase using QmlTui.PtyView',
       showcaseAnchor: 'file-manager',
       showcaseLabel: 'file_manager'
+    },
+    {
+      heading: '## QmlTui Image',
+      gif: 'qtape.gif',
+      alt: 'qtape showcase using QmlTui.Image',
+      showcaseAnchor: 'qtape',
+      showcaseLabel: 'qtape'
     }
   ]
 

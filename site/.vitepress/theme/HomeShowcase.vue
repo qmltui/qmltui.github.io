@@ -71,7 +71,7 @@ const ITEMS: ShowcaseApp[] = [
       'Winamp-inspired audio deck and studio monitor with 24-band FFT spectrum, EBU R128 LUFS meters, Braille scopes and XY goniometer, 10-band EQ, album art, and tmux Shade Mode.',
     primitives: [
       { name: 'Canvas.Braille', link: '/qml-types/canvas.html' },
-      { name: 'Image', link: '/qml-types/image.html' },
+      { name: 'Image', link: '/addons.html#qmltui-image' },
       { name: 'ListView', link: '/qml-types/listview.html' },
       { name: 'Popup', link: '/qml-types/popup.html' }
     ]
@@ -109,7 +109,7 @@ const ITEMS: ShowcaseApp[] = [
       'Three-column Miller file browser with syntax-highlighted source and Markdown previews, asynchronous Image / SVG / PDF rendering, and an embedded Unix shell.',
     primitives: [
       { name: 'PtyView', link: 'https://github.com/qmltui/ptyview' },
-      { name: 'Image', link: '/qml-types/image.html' },
+      { name: 'Image', link: '/addons.html#qmltui-image' },
       { name: 'ListView', link: '/qml-types/listview.html' },
       { name: 'FocusScope', link: '/qml-types/focusscope.html' }
     ]
