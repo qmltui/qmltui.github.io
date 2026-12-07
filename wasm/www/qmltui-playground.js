@@ -295,17 +295,30 @@ function defaultXtermSettings() {
   };
 }
 
+const LEGACY_FONT_PRESETS = {
+  '"Fira Code", ui-monospace, monospace': '"Fira Code", "JetBrains Mono", ui-monospace, monospace',
+  '"IBM Plex Mono", ui-monospace, monospace': '"IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace',
+  '"Source Code Pro", ui-monospace, monospace': '"Source Code Pro", "JetBrains Mono", ui-monospace, monospace',
+  '"Ubuntu Mono", ui-monospace, monospace': '"Ubuntu Mono", "JetBrains Mono", ui-monospace, monospace',
+  '"Space Mono", ui-monospace, monospace': '"Space Mono", "JetBrains Mono", ui-monospace, monospace',
+  '"Inconsolata", ui-monospace, monospace': '"Inconsolata", "JetBrains Mono", ui-monospace, monospace',
+};
+
 function loadXtermSettings() {
   const defaults = defaultXtermSettings();
   try {
     const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
     if (!raw) return defaults;
     const parsed = JSON.parse(raw);
-    return {
+    const merged = {
       ...defaults,
       ...parsed,
       theme: { ...defaults.theme, ...(parsed.theme || {}) },
     };
+    if (merged.fontFamily && LEGACY_FONT_PRESETS[merged.fontFamily]) {
+      merged.fontFamily = LEGACY_FONT_PRESETS[merged.fontFamily];
+    }
+    return merged;
   } catch {
     return defaults;
   }
@@ -370,6 +383,10 @@ function applyXtermSettings() {
     Promise.all([
       document.fonts.load(`400 ${fontSize}px ${xtermSettings.fontFamily}`),
       document.fonts.load(`700 ${fontSize}px ${xtermSettings.fontFamily}`),
+      document.fonts.load(`400 ${fontSize}px "JetBrains Mono"`, '◆'),
+      document.fonts.load(`700 ${fontSize}px "JetBrains Mono"`, '◆'),
+      document.fonts.load(`italic 400 ${fontSize}px "JetBrains Mono"`, '◆'),
+      document.fonts.load(`italic 700 ${fontSize}px "JetBrains Mono"`, '◆'),
     ]).then(() => {
       if (!term) return;
       term.options.fontFamily = xtermSettings.fontFamily;
@@ -569,6 +586,7 @@ function initXterm() {
     lineHeight: Number(xtermSettings.lineHeight) || 1.0,
     letterSpacing: Number(xtermSettings.letterSpacing) || 0,
     fontFamily: xtermSettings.fontFamily,
+    rescaleOverlappingGlyphs: true,
     theme: { ...xtermSettings.theme },
   });
   if (window.UnicodeGraphemesAddon) {
@@ -623,6 +641,13 @@ function initXterm() {
   fit = new FitAddon.FitAddon();
   term.loadAddon(fit);
   term.open($('terminalViewport') || $('terminal'));
+  if (window.WebglAddon) {
+    try {
+      const webgl = new WebglAddon.WebglAddon();
+      webgl.onContextLoss(() => webgl.dispose());
+      term.loadAddon(webgl);
+    } catch { /* fall back to DOM renderer */ }
+  }
   window.qmltuiTerm = term;
   applyXtermSettings();
   fit.fit();

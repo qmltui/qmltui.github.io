@@ -7,9 +7,41 @@
 <link rel="icon" type="image/svg+xml" href="../assets/branding/qmltui_mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=Inconsolata:wght@400;700&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=Inconsolata:wght@400;700&family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.min.css">
 <style>
+  /* Full upstream JetBrains Mono webfonts (Google Fonts strips U+2500-U+25FF
+     box-drawing and geometric shapes like ◆/◀/▶, causing fallback fonts such
+     as Noto Sans Mono to draw 2-cell-wide glyphs inside 1-cell spans). */
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/fonts/webfonts/JetBrainsMono-Regular.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/fonts/webfonts/JetBrainsMono-Bold.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/fonts/webfonts/JetBrainsMono-Italic.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url("https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/fonts/webfonts/JetBrainsMono-BoldItalic.woff2") format("woff2");
+  }
   :root {
     --bg: #0d1117;
     --surface: #161b22;
@@ -374,12 +406,12 @@
         <span>Font Family</span>
         <select id="cfgFontPreset">
           <option value='"JetBrains Mono", ui-monospace, monospace'>JetBrains Mono (Default)</option>
-          <option value='"Fira Code", ui-monospace, monospace'>Fira Code</option>
-          <option value='"IBM Plex Mono", ui-monospace, monospace'>IBM Plex Mono</option>
-          <option value='"Source Code Pro", ui-monospace, monospace'>Source Code Pro</option>
-          <option value='"Ubuntu Mono", ui-monospace, monospace'>Ubuntu Mono</option>
-          <option value='"Space Mono", ui-monospace, monospace'>Space Mono</option>
-          <option value='"Inconsolata", ui-monospace, monospace'>Inconsolata</option>
+          <option value='"Fira Code", "JetBrains Mono", ui-monospace, monospace'>Fira Code</option>
+          <option value='"IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace'>IBM Plex Mono</option>
+          <option value='"Source Code Pro", "JetBrains Mono", ui-monospace, monospace'>Source Code Pro</option>
+          <option value='"Ubuntu Mono", "JetBrains Mono", ui-monospace, monospace'>Ubuntu Mono</option>
+          <option value='"Space Mono", "JetBrains Mono", ui-monospace, monospace'>Space Mono</option>
+          <option value='"Inconsolata", "JetBrains Mono", ui-monospace, monospace'>Inconsolata</option>
           <option value='ui-monospace, Menlo, Monaco, Consolas, monospace'>System Monospace</option>
           <option value="custom">Custom…</option>
         </select>
@@ -482,6 +514,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-unicode-graphemes@0.4.0/lib/addon-unicode-graphemes.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@xterm/addon-webgl@0.18.0/lib/addon-webgl.min.js"></script>
 <script src="qmltui_playground.js" onerror="window.__qmltuiNoWasmBundle = true"></script>
 <script type="module" src="qmltui-playground.js"></script>
 </body>
