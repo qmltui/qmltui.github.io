@@ -75,6 +75,9 @@ function preparePlaygroundQml(raw: string): string {
 
 function attachTryInPlaygroundButtons(): void {
   if (typeof document === 'undefined') return
+  // Official add-ons and meta-qmltui docs use external modules not linked into the browser Wasm bundle.
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : ''
+  if (/(?:^|\/)(?:addons|yocto)(?:\/|$)/.test(pathname)) return
   const blocks = document.querySelectorAll<HTMLElement>('.vp-doc div.language-qml')
   blocks.forEach((block) => {
     if (block.querySelector('.qmltui-try-btn') || block.hasAttribute('data-no-playground')) return

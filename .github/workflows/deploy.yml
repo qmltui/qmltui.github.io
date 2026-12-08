@@ -16,7 +16,7 @@ on:
         default: 'main'
         type: string
   repository_dispatch:
-    types: [qmltui-updated]
+    types: [qmltui-updated, addon-updated]
 
 permissions:
   contents: read
@@ -33,6 +33,12 @@ jobs:
     env:
       QMLTUI_REF: ${{ github.event.client_payload.ref || inputs.qmltui_ref || 'main' }}
       QMLTUI_APPS_REF: ${{ github.event.client_payload.apps_ref || inputs.qmltui_apps_ref || 'main' }}
+      QMLTUI_TVISION_REF: ${{ github.event.client_payload.tvision_ref || 'main' }}
+      QMLTUI_MARKDOWN_REF: ${{ github.event.client_payload.markdown_ref || 'main' }}
+      QMLTUI_CHARTS_REF: ${{ github.event.client_payload.charts_ref || 'main' }}
+      QMLTUI_PTYVIEW_REF: ${{ github.event.client_payload.ptyview_ref || 'main' }}
+      QMLTUI_IMAGE_REF: ${{ github.event.client_payload.image_ref || 'main' }}
+      QMLTUI_META_QMLTUI_REF: ${{ github.event.client_payload.meta_qmltui_ref || 'main' }}
     steps:
       - name: Checkout qmltui/qmltui.github.io
         uses: actions/checkout@v4
@@ -50,6 +56,48 @@ jobs:
           repository: qmltui/apps
           ref: ${{ env.QMLTUI_APPS_REF }}
           path: .cache/qmltui-apps
+
+      - name: Checkout qmltui/tvision at ${{ env.QMLTUI_TVISION_REF }}
+        uses: actions/checkout@v4
+        with:
+          repository: qmltui/tvision
+          ref: ${{ env.QMLTUI_TVISION_REF }}
+          path: .cache/tvision
+
+      - name: Checkout qmltui/markdown at ${{ env.QMLTUI_MARKDOWN_REF }}
+        uses: actions/checkout@v4
+        with:
+          repository: qmltui/markdown
+          ref: ${{ env.QMLTUI_MARKDOWN_REF }}
+          path: .cache/markdown
+
+      - name: Checkout qmltui/charts at ${{ env.QMLTUI_CHARTS_REF }}
+        uses: actions/checkout@v4
+        with:
+          repository: qmltui/charts
+          ref: ${{ env.QMLTUI_CHARTS_REF }}
+          path: .cache/charts
+
+      - name: Checkout qmltui/ptyview at ${{ env.QMLTUI_PTYVIEW_REF }}
+        uses: actions/checkout@v4
+        with:
+          repository: qmltui/ptyview
+          ref: ${{ env.QMLTUI_PTYVIEW_REF }}
+          path: .cache/ptyview
+
+      - name: Checkout qmltui/image at ${{ env.QMLTUI_IMAGE_REF }}
+        uses: actions/checkout@v4
+        with:
+          repository: qmltui/image
+          ref: ${{ env.QMLTUI_IMAGE_REF }}
+          path: .cache/image
+
+      - name: Checkout qmltui/meta-qmltui at ${{ env.QMLTUI_META_QMLTUI_REF }}
+        uses: actions/checkout@v4
+        with:
+          repository: qmltui/meta-qmltui
+          ref: ${{ env.QMLTUI_META_QMLTUI_REF }}
+          path: .cache/meta-qmltui
 
       - name: Configure GitHub Pages
         id: pages
@@ -115,6 +163,12 @@ jobs:
         env:
           QMLTUI_REPO_DIR: ${{ github.workspace }}/.cache/qmltui
           QMLTUI_APPS_DIR: ${{ github.workspace }}/.cache/qmltui-apps
+          QMLTUI_TVISION_DIR: ${{ github.workspace }}/.cache/tvision
+          QMLTUI_MARKDOWN_DIR: ${{ github.workspace }}/.cache/markdown
+          QMLTUI_CHARTS_DIR: ${{ github.workspace }}/.cache/charts
+          QMLTUI_PTYVIEW_DIR: ${{ github.workspace }}/.cache/ptyview
+          QMLTUI_IMAGE_DIR: ${{ github.workspace }}/.cache/image
+          QMLTUI_META_QMLTUI_DIR: ${{ github.workspace }}/.cache/meta-qmltui
           QMLTUI_REQUIRE_WASM: '1'
           VITEPRESS_BASE: ${{ steps.pages.outputs.base_path || '/' }}
         run: |

@@ -5,6 +5,17 @@ import { defineConfig, type DefaultTheme } from 'vitepress'
 
 const vitepressDir = path.dirname(fileURLToPath(import.meta.url))
 
+interface ExternalRepoMeta {
+  id: string
+  title: string
+  section: string
+  mountPath: string
+  repoUrl: string
+  commit: string
+  commitShort: string
+  staged: boolean
+}
+
 interface BuildMeta {
   version: string
   commit: string
@@ -14,6 +25,7 @@ interface BuildMeta {
   appsCommit?: string
   showcaseStaged?: boolean
   wasmStaged: boolean
+  externalRepos?: ExternalRepoMeta[]
 }
 
 interface RawNavNode {
@@ -116,6 +128,15 @@ const RECIPE_TARGETS: Record<string, string> = {
   text_area_highlighting: 'qmltui_text_area_highlighting_demo'
 }
 
+const ADDON_CAST_COMMANDS: Record<string, string> = {
+  hello_tvision: 'tvision_hello',
+  hello_markdown: 'markdown_hello',
+  hello_charts: 'charts_hello',
+  hello_ptyview: 'ptyview_hello',
+  hello_image: 'image_hello',
+  live_image: 'qmltui_live_image_demo'
+}
+
 function deriveTerminalCommand(rawSrc: string): string {
   const clean = rawSrc.split(/[?#]/)[0] || ''
   const showcaseMatch = clean.match(/assets\/showcase\/([a-z0-9_]+)\.gif$/i)
@@ -127,6 +148,10 @@ function deriveTerminalCommand(rawSrc: string): string {
   }
   if (/hello-world\.gif$/i.test(clean)) {
     return '$ ./hello_qmltui'
+  }
+  const addonCastMatch = clean.match(/assets\/casts\/([a-z0-9_]+)\.gif$/i)
+  if (addonCastMatch && ADDON_CAST_COMMANDS[addonCastMatch[1]]) {
+    return `$ ./${ADDON_CAST_COMMANDS[addonCastMatch[1]]}`
   }
   const compMatch = clean.match(/assets\/casts\/components\/([a-z0-9_]+)\.gif$/i)
   if (compMatch) {
@@ -278,6 +303,9 @@ export default defineConfig({
         text: 'Ecosystem',
         items: [
           { text: 'Official Add-ons', link: '/addons' },
+          ...(meta.externalRepos?.some((r) => r.id === 'meta-qmltui' && r.staged)
+            ? [{ text: 'Yocto Layer (meta-qmltui)', link: '/yocto/' }]
+            : []),
           { text: 'Application Showcase', link: '/showcase' },
           { text: 'Examples & Recipes', link: '/examples' }
         ]
@@ -298,9 +326,32 @@ export default defineConfig({
 
     sidebar: loadSidebar(),
 
+    editLink: {
+      pattern: ({ filePath }) => {
+        const externalMap: [string, string][] = [
+          ['addons/tvision/', 'https://github.com/qmltui/tvision'],
+          ['addons/markdown/', 'https://github.com/qmltui/markdown'],
+          ['addons/charts/', 'https://github.com/qmltui/charts'],
+          ['addons/ptyview/', 'https://github.com/qmltui/ptyview'],
+          ['addons/image/', 'https://github.com/qmltui/image'],
+          ['yocto/', 'https://github.com/qmltui/meta-qmltui']
+        ]
+        for (const [prefix, repoUrl] of externalMap) {
+          if (filePath.startsWith(prefix)) {
+            return `${repoUrl}/edit/main/docs/${filePath.slice(prefix.length)}`
+          }
+        }
+        if (filePath === 'playground.md' || filePath === 'showcase.md') {
+          return `https://github.com/qmltui/qmltui.github.io/edit/main/site/${filePath}`
+        }
+        return `https://github.com/qmltui/qmltui/edit/main/docs/${filePath}`
+      },
+      text: 'Edit this page on GitHub'
+    },
+
     footer: {
       message:
-        'Documentation licensed under CC-BY-4.0. Library code under LGPL-3.0-only (WebAssembly demo binary: GPLv3).',
+        'Documentation licensed under CC-BY-4.0 (meta-qmltui: MIT). Core library under LGPL-3.0-only, official add-ons under BSD-3-Clause (WebAssembly demo binary: GPLv3).',
       copyright: 'Copyright © 2026 Yosri Ayed'
     },
 
